@@ -1,6 +1,6 @@
 # Cœur humain anatomique — Three.js
 
-Reproduction 3D temps réel d'un cœur humain anatomique, construite **entièrement en procédural** avec [Three.js](https://threejs.org/) — aucun modèle 3D externe, aucune texture téléchargée.
+Reproduction 3D temps réel d'un cœur humain anatomique, construite **entièrement en procédural** avec Three.js — aucun modèle 3D externe, aucune texture téléchargée. La page est **totalement autonome** : Three.js r147 et OrbitControls sont embarqués, elle fonctionne même hors ligne.
 
 ![Rendu final](preview/render-final.png)
 
@@ -12,19 +12,26 @@ Reproduction 3D temps réel d'un cœur humain anatomique, construite **entièrem
 
 ## Lancer
 
-Ouvrez simplement `index.html` dans un navigateur (connexion Internet requise pour charger Three.js depuis le CDN), ou servez le dossier :
+Ouvrez simplement `index.html` dans un navigateur — aucun serveur ni connexion requis — ou servez le dossier :
 
 ```bash
 python3 -m http.server 8000
 # puis http://localhost:8000
 ```
 
+## Architecture
+
+- `three.min.js r147` (embarqué) — moteur de rendu
+- `OrbitControls` (embarqué) — navigation
+- `MarchingCubes` — champ de métaballs pour la forme organique du myocarde
+- `sculpt.js` — sculpture procédurale : sillons, graisse péricardique, fibres musculaires, couleurs par sommet (marbrures profondes/medium, FBM 3D)
+- `app.js` — scène, éclairage studio, battement, ECG, interactions
+
 ## Anatomie reconstruite
 
-- **Myocarde** : sphère 220×160 déformée par un champ de lobes (oreillettes, ventricules, sillon interventriculaire, apex), texture procédale 1024² avec marbrures et fibres musculaires en bump map.
-- **Artères** : aorte avec crosse et troncs supra-aortiques, tronc pulmonaire et branches, artères coronaires (IVA, diagonales, circonflexe, coronaire droite) épousant la surface déformée.
-- **Veines** : veines caves supérieure et inférieure, veine cardiaque grande, veines pulmonaires.
-- **Tissus** : masses adipeuses beiges le long des sillons.
+- **Myocarde** marbré (muscle profond/medium + fibres), graisse le long des sillons, oreillettes et ventricules distincts.
+- **Artères** : aorte, tronc pulmonaire, réseau coronaire.
+- **Veines** : veines caves, réseau veineux bleuté.
 
 ## Interactions
 
@@ -32,11 +39,5 @@ python3 -m http.server 8000
 |---|---|
 | Glisser | Orbiter autour du cœur |
 | Molette | Zoomer |
-| Espace | Figer le mouvement (battement + rotation) |
-
-## Vie
-
-- Battement cardiaque **« lub-dub » à 52 BPM**, pivot placé aux racines vasculaires.
-- **Flux sanguin en particules** circulant dans 9 vaisseaux, accéléré à la systole.
-- **ECG dérivation II** tracé en temps réel, synchronisé au battement.
-- Auto-rotation lente, éclairage studio sur fond `#F6F6F6`, tone mapping ACES, bloom discret.
+| Barre de contrôles | Options d'affichage et réglages |
+| Moniteur ECG (haut droite) | Rythme cardiaque en temps réel |
