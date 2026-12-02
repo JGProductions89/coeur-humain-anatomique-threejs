@@ -2,13 +2,9 @@
 
 Reproduction 3D temps réel d'un cœur humain anatomique, construite **entièrement en procédural** avec Three.js — aucun modèle 3D externe, aucune texture téléchargée. La page est **totalement autonome** : Three.js r147 et OrbitControls sont embarqués, elle fonctionne même hors ligne.
 
-![Rendu final](preview/render-final.png)
-
 ## Aperçu
 
-| Référence | Rendu Three.js |
-|---|---|
-| ![Comparaison](preview/comparaison-reference-rendu.png) | |
+![Aperçu de l'application](preview/apercu-application.png)
 
 ## Lancer
 
