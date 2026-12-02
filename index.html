@@ -124,7 +124,7 @@
   <div class="ecg-row"><span id="pulse-dot"></span><strong id="bpm-val">72 BPM</strong><em>Rythme sinusal</em></div>
 </div>
 
-<div id="hint">Glisser&nbsp;: pivoter &middot; Molette / pincer&nbsp;: zoomer<br>Double-clic&nbsp;: recentrer la vue</div>
+<div id="hint">Glisser&nbsp;: pivoter &middot; Molette / pincer&nbsp;: zoomer<br>Double-clic&nbsp;: recentrer &middot; Touche <strong>F</strong>&nbsp;: plein &eacute;cran</div>
 
 <div id="controls">
   <div class="grp"><span class="lbl">Rythme</span><input type="range" id="bpm" min="35" max="150" step="1" value="72"></div>
@@ -134,6 +134,7 @@
   <div class="grp" id="cut-wrap" style="display:none"><input type="range" id="cut" min="0" max="100" step="1" value="45"></div>
   <button class="btn" id="btn-sound">&#9834; Battement</button>
   <button class="btn" id="btn-reset">Vue initiale</button>
+  <button class="btn" id="btn-full"><svg style="width:12px;height:12px;vertical-align:-1px" viewBox="0 0 12 12"><path d="M1 4V1h3M8 1h3v3M11 8v3H8M4 11H1V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Plein &eacute;cran</button>
 </div>
 
 <div id="boot">Faites glisser pour explorer le mod&egrave;le</div>
@@ -2087,12 +2088,12 @@
   /* ------------------------------------------------------------------ */
   function C(hex) { return new T.Color(hex).convertSRGBToLinear(); }
   const PAL = {
-    musDeep: C(0x74262f), musMid: C(0x9e3c42), musLight: C(0xbf746a),
-    rv: C(0x8c3546), fatDark: C(0xbf7c1c), fatMid: C(0xdf9a28),
-    fatLight: C(0xefb845), aorta: C(0xcf8b85), svc: C(0x8e9ab2),
-    pa: C(0x8593ae), pv: C(0xc98d82), ivc: C(0x8b97ad),
-    artA: C(0xc03a30), artB: C(0x9e2822), veinA: C(0x5b78c4), veinB: C(0x44609e),
-    lumen: C(0x4f1d1a), atria: C(0xab5f56), endo: C(0x7e2b28),
+    musDeep: C(0x380d14), musMid: C(0x6e1f22), musLight: C(0x94443c),
+    rv: C(0x5e2a36), fatDark: C(0xdcb477), fatMid: C(0xe8cf9f),
+    fatLight: C(0xf4e6bf), aorta: C(0xa9887e), svc: C(0x5f5678),
+    pa: C(0x9a8a90), pv: C(0x8f6a60), ivc: C(0x5f5678),
+    artA: C(0x8c2e26), artB: C(0x631f18), veinA: C(0x2f2540), veinB: C(0x1f1930),
+    lumen: C(0x38120e), atria: C(0x6e3840), endo: C(0x5f2320), web: C(0x38162c),
   };
 
   /* ------------------------------------------------------------------ */
@@ -2151,16 +2152,20 @@
     ball(0.15, -0.55, -0.18, 0.24);
     // --- Oreillettes ---
     ball(-0.44, 0.52, 0.08, 0.27); ball(-0.48, 0.35, 0.02, 0.22);
-    ball(-0.50, 0.62, 0.20, 0.11); ball(-0.56, 0.55, 0.24, 0.09); // auricule D
     ball(0.38, 0.52, -0.10, 0.24); ball(0.28, 0.42, -0.20, 0.20);
     ball(0.30, 0.60, 0.02, 0.19); // dôme OG
-    chain('mus', [[0.22, 0.44, 0.18], [0.14, 0.36, 0.22]], [0.09, 0.07]); // auricule G
     ball(-0.05, 0.50, -0.22, 0.22);
+    // auricule droite : appendice replié en croissant
+    chain('mus', [[-0.50, 0.60, 0.16], [-0.58, 0.66, 0.22], [-0.64, 0.60, 0.27],
+      [-0.62, 0.51, 0.27], [-0.55, 0.47, 0.22]], [0.105, 0.09, 0.075, 0.06, 0.048]);
+    // auricule gauche : appendice antérieur digitiforme
+    chain('mus', [[0.26, 0.50, 0.12], [0.33, 0.56, 0.16], [0.37, 0.58, 0.06], [0.33, 0.56, -0.02]],
+      [0.09, 0.075, 0.058, 0.045]);
 
     // --- Gros vaisseaux (métaballes) ---
     chain('svc', [[-0.44, 0.62, 0.02], [-0.50, 0.95, -0.02], [-0.54, 1.22, -0.04]],
-      [0.14, 0.13, 0.13], { cut: true, colA: PAL.svc, colB: PAL.svc });
-    chain('ivc', [[-0.40, 0.25, -0.12], [-0.36, -0.08, -0.16]], [0.13, 0.12],
+      [0.125, 0.115, 0.115], { cut: true, colA: PAL.svc, colB: PAL.svc });
+    chain('ivc', [[-0.40, 0.25, -0.12], [-0.36, -0.08, -0.16]], [0.115, 0.105],
       { cut: true, colA: PAL.ivc, colB: PAL.ivc });
     chain('aorta', [[-0.03, 0.40, 0.12], [-0.06, 0.62, 0.08], [-0.06, 0.85, 0.03],
       [-0.02, 1.02, -0.04], [0.10, 1.08, -0.12], [0.20, 0.95, -0.20],
@@ -2195,39 +2200,54 @@
 
     const lad = chain('lad', [[0.00, 0.36, 0.28], [0.06, 0.18, 0.30], [0.12, -0.10, 0.28],
       [0.18, -0.42, 0.24], [0.24, -0.72, 0.18], [0.28, -0.98, 0.10], [0.26, -1.06, 0.02]],
-      0, { tube: true, tubeR0: 0.038, tubeR1: 0.016, colA: PAL.artA, colB: PAL.artB,
-        fatW: 0.12, fatAmp: 0.8, seed: 3 });
+      0, { tube: true, tubeR0: 0.027, tubeR1: 0.012, colA: PAL.artA, colB: PAL.artB,
+        fatW: 0.11, fatAmp: 0.70, seed: 3 });
     lad.r = lad.pts.map(() => 0.05);
 
     chain('diag', [[0.08, 0.10, 0.30], [0.22, -0.05, 0.24], [0.34, -0.22, 0.16], [0.40, -0.38, 0.10]],
-      0, { tube: true, tubeR0: 0.028, tubeR1: 0.011, colA: PAL.artA, colB: PAL.artB, fatW: 0.10, fatAmp: 0.45, seed: 7 })
+      0, { tube: true, tubeR0: 0.019, tubeR1: 0.008, colA: PAL.artA, colB: PAL.artB, fatW: 0.09, fatAmp: 0.35, seed: 7 })
     chain('diag', [[0.14, -0.30, 0.26], [0.26, -0.48, 0.20], [0.34, -0.64, 0.14]],
-      0, { tube: true, tubeR0: 0.025, tubeR1: 0.010, colA: PAL.artA, colB: PAL.artB, fatW: 0.09, fatAmp: 0.4, seed: 11 })
+      0, { tube: true, tubeR0: 0.017, tubeR1: 0.007, colA: PAL.artA, colB: PAL.artB, fatW: 0.09, fatAmp: 0.4, seed: 11 })
+    // branches diagonales fines supplémentaires
+    chain('twig', [[0.10, 0.02, 0.30], [0.24, -0.08, 0.27], [0.32, -0.16, 0.20]],
+      0, { tube: true, tubeR0: 0.016, tubeR1: 0.007, colA: PAL.artA, colB: PAL.artB, fatW: 0.06, fatAmp: 0.3, seed: 41 });
+    chain('twig', [[0.20, -0.55, 0.22], [0.33, -0.62, 0.19], [0.40, -0.68, 0.13]],
+      0, { tube: true, tubeR0: 0.015, tubeR1: 0.006, colA: PAL.artA, colB: PAL.artB, seed: 43 });
 
     const rca = chain('rca', [[-0.10, 0.34, 0.26], [-0.35, 0.30, 0.26], [-0.56, 0.24, 0.12],
       [-0.62, 0.10, -0.02], [-0.55, -0.08, -0.12], [-0.40, -0.22, -0.16]],
-      0, { tube: true, tubeR0: 0.046, tubeR1: 0.026, colA: PAL.artA, colB: PAL.artB,
-        fatW: 0.15, fatAmp: 0.85, seed: 13 });
+      0, { tube: true, tubeR0: 0.031, tubeR1: 0.018, colA: PAL.artA, colB: PAL.artB,
+        fatW: 0.12, fatAmp: 0.70, seed: 13 });
     rca.r = rca.pts.map(() => 0.08);
 
+    // branche du conus
+    chain('twig', [[-0.14, 0.40, 0.28], [-0.05, 0.48, 0.30]],
+      0, { tube: true, tubeR0: 0.018, tubeR1: 0.008, colA: PAL.artA, colB: PAL.artB, seed: 45 });
+
     chain('marg', [[-0.55, 0.05, 0.05], [-0.50, -0.25, 0.10], [-0.42, -0.50, 0.14], [-0.34, -0.68, 0.14]],
-      0, { tube: true, tubeR0: 0.030, tubeR1: 0.013, colA: PAL.artA, colB: PAL.artB, fatW: 0.10, fatAmp: 0.5, seed: 17 })
+      0, { tube: true, tubeR0: 0.020, tubeR1: 0.009, colA: PAL.artA, colB: PAL.artB, fatW: 0.09, fatAmp: 0.40, seed: 17 })
+    // marginale obtuse (côté VG)
+    chain('twig', [[0.44, 0.06, 0.04], [0.52, -0.14, 0.10], [0.55, -0.30, 0.14]],
+      0, { tube: true, tubeR0: 0.020, tubeR1: 0.009, colA: PAL.artA, colB: PAL.artB, fatW: 0.08, fatAmp: 0.4, seed: 47 });
     chain('twig', [[-0.45, 0.15, 0.14], [-0.38, -0.05, 0.16]],
-      0, { tube: true, tubeR0: 0.018, tubeR1: 0.008, colA: PAL.artA, colB: PAL.artB, seed: 19 })
+      0, { tube: true, tubeR0: 0.016, tubeR1: 0.007, colA: PAL.artA, colB: PAL.artB, seed: 19 })
 
     const gcv = chain('gcv', [[0.06, 0.34, 0.24], [0.14, 0.10, 0.24], [0.22, -0.20, 0.20],
       [0.28, -0.52, 0.16], [0.32, -0.72, 0.12], [0.36, -0.35, 0.02], [0.42, 0.05, -0.10],
       [0.40, 0.30, -0.20], [0.15, 0.42, -0.30], [-0.15, 0.44, -0.32]],
-      0, { tube: true, tubeR0: 0.036, tubeR1: 0.050, colA: PAL.veinA, colB: PAL.veinB,
+      0, { tube: true, tubeR0: 0.023, tubeR1: 0.034, colA: PAL.veinA, colB: PAL.veinB,
         fatW: 0.11, fatAmp: 0.4, seed: 23 });
     gcv.r = gcv.pts.map(() => 0.06);
 
     chain('rvv', [[-0.20, 0.30, 0.30], [-0.30, 0.00, 0.28], [-0.36, -0.35, 0.24], [-0.34, -0.62, 0.18]],
-      0, { tube: true, tubeR0: 0.030, tubeR1: 0.014, colA: PAL.veinA, colB: PAL.veinB, seed: 29 })
+      0, { tube: true, tubeR0: 0.017, tubeR1: 0.009, colA: PAL.veinA, colB: PAL.veinB, seed: 29 })
     chain('rvv', [[0.10, 0.05, 0.28], [0.17, -0.12, 0.25]],
-      0, { tube: true, tubeR0: 0.017, tubeR1: 0.008, colA: PAL.veinA, colB: PAL.veinB, seed: 31 })
+      0, { tube: true, tubeR0: 0.016, tubeR1: 0.007, colA: PAL.veinA, colB: PAL.veinB, seed: 31 })
     chain('rvv', [[0.15, -0.48, 0.22], [0.24, -0.66, 0.15]],
-      0, { tube: true, tubeR0: 0.016, tubeR1: 0.008, colA: PAL.veinA, colB: PAL.veinB, seed: 37 })
+      0, { tube: true, tubeR0: 0.015, tubeR1: 0.007, colA: PAL.veinA, colB: PAL.veinB, seed: 37 })
+    // petite veine postérieure du VG
+    chain('rvv', [[0.42, -0.30, 0.10], [0.38, -0.52, 0.14]],
+      0, { tube: true, tubeR0: 0.017, tubeR1: 0.008, colA: PAL.veinA, colB: PAL.veinB, seed: 51 })
 
     return { avRing };
   }
@@ -2332,16 +2352,16 @@
       const isVessel = (kind === 'aorta' || kind === 'svc' || kind === 'pa' || kind === 'pv' || kind === 'ivc');
       for (let i = 0; i < ch.pts.length; i++) {
         const p = ch.pts[i], r = ch.r[i];
-        if (isVessel) zoneAdd(p.x, p.y, p.z, 'v_' + kind, r * 1.15, 1);
+        if (isVessel) zoneAdd(p.x, p.y, p.z, 'v_' + kind, r * 1.02, 1);
         else if (w > 0) zoneAdd(p.x, p.y, p.z, 'fat', Math.max(w, r), a);
         if (ch.tube) zoneAdd(p.x, p.y, p.z, 'tube', ch.tubeR0 + 0.045, 1);
       }
     }
     // zones ponctuelles
-    zoneAdd(0.27, -0.93, 0.09, 'fat', 0.24, 0.55);            // calotte apicale
-    zoneAdd(-0.53, 0.59, 0.22, 'fat', 0.15, 0.7);             // auricule droite
-    zoneAdd(-0.40, 0.30, 0.10, 'fat', 0.18, 0.45);            // base VD
-    zoneAdd(0.20, 0.55, 0.05, 'fat', 0.16, 0.4);              // région auricule G
+    zoneAdd(0.27, -0.93, 0.09, 'fat', 0.10, 0.20);            // calotte apicale
+    zoneAdd(-0.53, 0.59, 0.22, 'fat', 0.10, 0.18);            // auricule droite
+    zoneAdd(-0.40, 0.30, 0.10, 'fat', 0.14, 0.30);            // base VD
+    zoneAdd(0.20, 0.55, 0.05, 'fat', 0.13, 0.30);             // région auricule G
   }
   function nearestZone(x, y, z, want) {
     // want: fonction filtre (kind)->bool ; retourne {d, kind, weight} du plus proche
@@ -2390,11 +2410,15 @@
   // déplacement organique identique à detailPass (source unique)
   function surfDisplace(x, y, z, fi, ap, tubeD) {
     const damp = (0.30 + 0.70 * sstep(0.01, 0.07, tubeD === undefined ? 9 : tubeD));
-    const organic = (fbm3(x * 2.6 + 5, y * 2.6, z * 2.6, 4) - 0.5) * 2 * 0.024;
-    const streak = (fbm3(x * 3.4, y * 1.2 + 9, z * 3.4, 3) - 0.5) * 2 * 0.016 * (1 - fi * 0.7) * (1 - ap);
-    const lobules = (fbm3(x * 6.8 + 31, y * 6.8, z * 6.8, 3) - 0.5) * 2 * 0.019 * fi * damp;
-    const berry = (fbm3(x * 7.2 + 61, y * 7.2, z * 7.2, 3) - 0.5) * 2 * 0.020 * ap;
-    return organic + streak + lobules + berry;
+    const zv1 = nearestZone(x, y, z, (k) => k.indexOf('v_') === 0);
+    const ves = zv1 ? sstep(0.05, -0.02, zv1.d) : 0;
+    const organic = (fbm3(x * 2.6 + 5, y * 2.6, z * 2.6, 4) - 0.5) * 2 * 0.024 * (1.0 - 0.82 * ves);
+    const streak = (fbm3(x * 3.4, y * 1.2 + 9, z * 3.4, 3) - 0.5) * 2 * 0.016 * (1 - fi * 0.7) * (1 - ap) * (1.0 - 0.85 * ves);
+    const lobules = (fbm3(x * 8.2 + 31, y * 8.2, z * 8.2, 3) - 0.5) * 2 * 0.024 * fi * damp;
+    const berry = (fbm3(x * 9.5 + 61, y * 9.5, z * 9.5, 3) - 0.5) * 2 * 0.026 * ap;
+    const grain = (fbm3(x * 14.0 + 91, y * 14.0, z * 14.0, 2) - 0.5) * 2 * 0.006;
+    const trench = -0.011 * sstep(0.05, 0.0, tubeD === undefined ? 9 : tubeD);
+    return organic + streak + lobules + berry + grain + trench;
   }
 
   // direction sortante locale = - gradient du champ
@@ -2499,10 +2523,13 @@
     for (let i = 0; i <= tub; i++) {
       const t = i / tub;
       curve.getPointAt(Math.min(1, t * 0.9999), P);
-      const wig = 1 + 0.05 * (fbm3(P.x * 6 + seed * 2.3, P.y * 6, P.z * 6, 2) - 0.5) * 2;
-      const rr = lerp(r0, r1, t * t * (3 - 2 * t)) * wig / rAvg;
+      const wig = 1 + 0.13 * (fbm3(P.x * 3.2 + seed * 2.3, P.y * 3.2, P.z * 3.2, 2) - 0.5) * 2;
+      const cal = 1 + 0.16 * (fbm3(P.x * 1.6 + seed * 4.1, P.y * 1.6, P.z * 1.6, 2) - 0.5) * 2;
+      const rr = lerp(r0, r1, t * t * (3 - 2 * t)) * wig * cal / rAvg;
       const mixv = fbm3(P.x * 6 + seed * 3.7, P.y * 6, P.z * 6, 3);
       cc.copy(colA).lerp(colB, clamp01(mixv * 1.2 - 0.1));
+      const fatm = sstep(0.55, 0.78, fbm3(P.x * 2.8 + seed * 1.7, P.y * 2.8, P.z * 2.8, 3));
+      cc.lerp(PAL.fatMid, fatm * 0.55);
       for (let s2 = 0; s2 <= radial; s2++) {
         const vi = i * (radial + 1) + s2;
         off.fromBufferAttribute(posAttr, vi).sub(P).multiplyScalar(rr);
@@ -2547,7 +2574,7 @@
       const pts0 = (ch.kind === 'rca' || ch.kind === 'gcv') ? ch.pts : ch.pts;
       let pts = pts0.map(p => p.clone());
       // cale sur la surface réelle : le vaisseau émerge du sillon
-      const lift = ch.tubeR0 * 0.45;
+      const lift = -ch.tubeR0 * 0.20;
       const snapped = [];
       for (let i = 0; i < pts.length; i++) {
         const q = snapToMesh(pts[i], lift);
@@ -2626,7 +2653,7 @@
     const nor = geo.attributes.normal.array;
 
     // --- données par sommet (avant déplacement) ---
-    const fatI = new Float32Array(n), atriaP = new Float32Array(n), tubeDA = new Float32Array(n), rvF = new Float32Array(n);
+    const fatI = new Float32Array(n), atriaP = new Float32Array(n), tubeDA = new Float32Array(n), rvF = new Float32Array(n), aoA = new Float32Array(n), vesA = new Float32Array(n);
     const ladChain = CHAINS.find(c => c.kind === 'lad');
     for (let i = 0; i < n; i++) {
       const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
@@ -2636,6 +2663,17 @@
       fatI[i] = fd.fi;
       atriaP[i] = fd.ap;
       tubeDA[i] = fd.tubeD;
+
+      // proximité des gros vaisseaux (ils doivent rester lisses et satinés)
+      const zv0 = nearestZone(x, y, z, (k) => k.indexOf('v_') === 0);
+      const vd0 = zv0 ? zv0.d : 9;
+      vesA[i] = sstep(0.05, -0.02, vd0);
+
+      // occlusion locale : fond des sillons, creux sous les vaisseaux
+      let ao = 1.0;
+      if (fd.tubeD < 0.09) ao -= 0.18 * sstep(0.09, 0.0, fd.tubeD);
+      if (fd.fi > 0.3) ao -= 0.05 * (fd.fi - 0.3);
+      aoA[i] = ao;
 
       // côté droit/gauche du sillon interventriculaire
       if (ladChain) {
@@ -2659,7 +2697,7 @@
     for (let i = 0; i < n; i++) {
       const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
       const fi = fatI[i], ap = atriaP[i];
-      const d = surfDisplace(x, y, z, fi, ap, tubeDA[i]);
+      const d = surfDisplace(x, y, z, fi, ap, tubeDA[i]) * (1.0 - 0.75 * vesA[i]);
       pos[i * 3] += nor[i * 3] * d;
       pos[i * 3 + 1] += nor[i * 3 + 1] * d;
       pos[i * 3 + 2] += nor[i * 3 + 2] * d;
@@ -2673,49 +2711,87 @@
       const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
       const fi = fatI[i], ap = atriaP[i], rv = rvF[i];
 
-      // muscle marbré + fibres
-      const m = fbm3(x * 1.9 + 101, y * 1.9, z * 1.9, 4);
-      tmp.copy(PAL.musDeep).lerp(PAL.musMid, sstep(0.30, 0.72, m));
-      const light = fbm3(x * 1.3 + 7, y * 1.3, z * 1.3, 3);
-      if (light > 0.60) tmp.lerp(PAL.musLight, sstep(0.60, 0.85, light) * 0.55);
-      tmp.lerp(PAL.rv, rv * 0.55);
-      // stries fibreuses
-      const st = fbm3(x * 3.2, y * 1.15 + 55, z * 3.2, 3);
-      const sm = (st - 0.5) * 0.16;
-      tmp.offsetHSL(0, 0, sm * 0.5);
-      // oreillettes plus roses
-      tmp.lerp(PAL.atria, ap * 0.5);
+      // muscle profond marbré
+      const m = fbm3(x * 1.7 + 101, y * 1.7, z * 1.7, 4);
+      tmp.copy(PAL.musDeep).lerp(PAL.musMid, sstep(0.28, 0.74, m));
+      const light = fbm3(x * 1.15 + 7, y * 1.15, z * 1.15, 3);
+      if (light > 0.58) tmp.lerp(PAL.musLight, sstep(0.58, 0.88, light) * 0.32);
+      tmp.lerp(PAL.rv, rv * 0.5);
 
-      // graisse épicardique
-      if (fi > 0.02) {
-        const fg = fbm3(x * 6.0 + 200, y * 6.0, z * 6.0, 3);
-        tmp2.copy(PAL.fatDark).lerp(PAL.fatMid, sstep(0.35, 0.65, fg));
-        if (fg > 0.72) tmp2.lerp(PAL.fatLight, sstep(0.72, 0.9, fg) * 0.8);
-        tmp.lerp(tmp2, clamp01(fi));
+      // fibres musculaires : stries anisotropes (étirées horizontalement)
+      const st = fbm3(x * 5.2, y * 1.5 + 55, z * 5.2, 2);
+      tmp.offsetHSL(0, -0.02, (st - 0.5) * 0.10);
+      // réseau veineux épicardique : lignes brun-pourpre sous l'épicarde
+      const wn = 1 - Math.abs(fbm3(x * 4.6 + 11, y * 4.6, z * 4.6, 3) * 2 - 1);
+      const web = sstep(0.80, 0.92, wn) * (1 - fi) * (1 - ap) * (1 - rv * 0.4);
+      if (web > 0) tmp.lerp(PAL.web, web * 0.38);
+
+      // oreillettes grenat-prune + rides fines
+      tmp.lerp(PAL.atria, ap * 0.5);
+      if (ap > 0.02) tmp.lerp(PAL.web, ap * 0.22);
+      if (ap > 0.05) {
+        const wr = fbm3(x * 8.5 + 61, y * 8.5, z * 8.5, 2);
+        tmp.multiplyScalar(1 - ap * sstep(0.62, 0.85, wr) * 0.22);
       }
 
-      // teintes des gros vaisseaux
+      // graisse épicardique : crème, lobulée, bords en plume
+      if (fi > 0.02) {
+        const fg = fbm3(x * 5.2 + 200, y * 5.2, z * 5.2, 3);
+        const edge = sstep(0.06, 0.45, fi * (0.60 + 0.80 * fbm3(x * 2.1 + 91, y * 2.1, z * 2.1, 2)));
+        tmp2.copy(PAL.fatDark).lerp(PAL.fatMid, sstep(0.30, 0.62, fg));
+        if (fg > 0.68) tmp2.lerp(PAL.fatLight, sstep(0.68, 0.92, fg) * 0.75);
+        tmp.lerp(tmp2, edge * (0.40 + 0.40 * clamp01(fi)));
+      }
+
+      // teintes des gros vaisseaux (transition large, sans bord net)
       const zv = nearestZone(x, y, z, (k) => k.indexOf('v_') === 0);
-      if (zv && zv.d < 0.05) {
-        const t = 1 - sstep(-0.02, 0.10, zv.d);
+      if (zv && zv.d < 0.06) {
+        let t = 1 - sstep(-0.02, 0.07, zv.d);
         if (t > 0) {
           let base = null;
           switch (zv.kind) { case 'v_aorta': base = PAL.aorta; break; case 'v_svc': base = PAL.svc; break;
             case 'v_pa': base = PAL.pa; break; case 'v_pv': base = PAL.pv; break; case 'v_ivc': base = PAL.ivc; break; }
           if (base) {
-            tmp2.copy(base);
-            const mot = fbm3(x * 4.5 + 300, y * 4.5, z * 4.5, 3);
-            if (mot > 0.58) tmp2.lerp(PAL.svc, sstep(0.58, 0.8, mot) * 0.5); // mouchetis
-            if (mot < 0.30 && (zv.kind === 'v_svc' || zv.kind === 'v_pa')) tmp2.lerp(PAL.rv, 0.25);
-            tmp.lerp(tmp2, t);
+            t *= 1.0 - 0.65 * sstep(0.30, 0.60, ap);
+            if (t > 0.01) {
+              tmp2.copy(base);
+              const mot = fbm3(x * 4.2 + 300, y * 4.2, z * 4.2, 3);
+              tmp2.multiplyScalar(0.90 + 0.20 * mot);
+              if (mot < 0.34 && (zv.kind === 'v_svc' || zv.kind === 'v_pa')) tmp2.lerp(PAL.rv, 0.18);
+              tmp.lerp(tmp2, t * 0.85);
+            }
           }
         }
       }
 
+      // occlusion ambiante locale
+      tmp.multiplyScalar(aoA[i]);
+
       col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
     }
     geo.setAttribute('color', new T.BufferAttribute(col, 3));
+    geo.setAttribute('aFat', new T.BufferAttribute(fatI, 1));
+    geo.setAttribute('aAtr', new T.BufferAttribute(atriaP, 1));
+    geo.setAttribute('aVes', new T.BufferAttribute(vesA, 1));
     return geo;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Endocarde : marbré sombre + trabécules                              */
+  /* ------------------------------------------------------------------ */
+  function colorizeInner(geo) {
+    const pos = geo.attributes.position.array, n = pos.length / 3;
+    const col = new Float32Array(n * 3);
+    const tmp = new T.Color();
+    for (let i = 0; i < n; i++) {
+      const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
+      const m = fbm3(x * 2.6 + 301, y * 2.6, z * 2.6, 3);
+      tmp.copy(PAL.endo).lerp(PAL.lumen, sstep(0.32, 0.78, m));
+      const tr = fbm3(x * 9.0 + 71, y * 9.0, z * 9.0, 2);   // trabécules
+      tmp.multiplyScalar(0.72 + 0.55 * tr);
+      col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
+    }
+    geo.setAttribute('color', new T.BufferAttribute(col, 3));
   }
 
   /* ------------------------------------------------------------------ */
@@ -2742,6 +2818,7 @@
       // isoligne supérieure du MÊME champ : strictement à l'intérieur de la surface
       const g = runMC(CFG.RES_IN, 1, null, 580);
       g.computeVertexNormals();
+      colorizeInner(g);
       return g;
     });
 
@@ -2797,7 +2874,7 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.outputEncoding = T.sRGBEncoding;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.98;
+  renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.localClippingEnabled = true;
@@ -2860,7 +2937,7 @@
   scene.environment = makeStudioEnv();
 
   /* ---------------- Lumières & ombre ---------------- */
-  const key = new T.DirectionalLight(0xfff1e8, 0.95);
+  const key = new T.DirectionalLight(0xfff1e8, 1.15);
   key.position.set(2.6, 3.6, 3.4);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
@@ -2869,7 +2946,7 @@
   key.shadow.camera.near = 0.5; key.shadow.camera.far = 12;
   key.shadow.bias = -0.0001; key.shadow.normalBias = 0.06; key.shadow.radius = 9;
   scene.add(key);
-  const fill = new T.DirectionalLight(0xdfe8f5, 0.32);
+  const fill = new T.DirectionalLight(0xdfe8f5, 0.22);
   fill.position.set(-4, 0.6, 2.6);
   scene.add(fill);
   const rim = new T.DirectionalLight(0xffffff, 0.55);
@@ -2906,18 +2983,112 @@
       p = ac + ( p - ac ) * ( 1.0 - 0.045 * uAtr * a );
       transformed = p;
     }`;
-  function injectBeat(mat, keyName, darken) {
+  const GLSL_NOISE = `
+    float hash13( vec3 p ) { p = fract( p * 0.3183099 + vec3( 0.71, 0.113, 0.419 ) ); p *= 17.0;
+      return fract( p.x * p.y * p.z * ( p.x + p.y + p.z ) ); }
+    float vnoise( vec3 x ) { vec3 i = floor( x ); vec3 f = fract( x ); f = f * f * ( 3.0 - 2.0 * f );
+      return mix( mix( mix( hash13( i + vec3( 0., 0., 0. ) ), hash13( i + vec3( 1., 0., 0. ) ), f.x ),
+                       mix( hash13( i + vec3( 0., 1., 0. ) ), hash13( i + vec3( 1., 1., 0. ) ), f.x ), f.y ),
+                 mix( mix( hash13( i + vec3( 0., 0., 1. ) ), hash13( i + vec3( 1., 0., 1. ) ), f.x ),
+                       mix( hash13( i + vec3( 0., 1., 1. ) ), hash13( i + vec3( 1., 1., 1. ) ), f.x ), f.y ), f.z ); }
+    float fbm4( vec3 p ) { float s = 0.0, a = 0.5;
+      for ( int k = 0; k < 4; k++ ) { s += a * vnoise( p ); a *= 0.5; p *= 2.03; } return s; }
+    float ridge4( vec3 p ) { float v = fbm4( p ); return 1.0 - abs( v * 2.0 - 1.0 ); }
+  `;
+
+  const skinU = { uKeyView: { value: new T.Vector3(0.45, 0.55, 0.7) } };
+
+  function injectSkin(mat, keyName, darken, full) {
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uSys = beatU.uSys;
       shader.uniforms.uAtr = beatU.uAtr;
+      shader.uniforms.uKeyView = skinU.uKeyView;
+      const vDecl = (full ? 'attribute float aFat;\nattribute float aAtr;\nattribute float aVes;\nvarying float vFat;\nvarying float vAtr;\nvarying float vVes;\n' : '')
+        + 'varying vec3 vWPos;\nvarying vec3 vWNorm;\n';
       shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nuniform float uSys;\nuniform float uAtr;')
-        .replace('#include <begin_vertex>', BEAT_CHUNK);
-      if (darken) {
-        shader.fragmentShader = shader.fragmentShader.replace(
-          '#include <emissivemap_fragment>',
-          '#include <emissivemap_fragment>\n  if ( ! gl_FrontFacing ) { diffuseColor.rgb = mix( diffuseColor.rgb, vec3(0.09,0.026,0.022), 0.9 ); }');
-      }
+        .replace('#include <common>', '#include <common>\nuniform float uSys;\nuniform float uAtr;\n' + vDecl)
+        .replace('#include <begin_vertex>', BEAT_CHUNK + `
+  vWPos = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;
+  vWNorm = normalize( mat3( modelMatrix ) * objectNormal );` + (full ? '\n  vFat = aFat; vAtr = aAtr; vVes = aVes;' : ''));
+      const fDecl = (full ? 'varying float vFat;\nvarying float vAtr;\nvarying float vVes;\n' : '')
+        + 'varying vec3 vWPos;\nvarying vec3 vWNorm;\n';
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nuniform vec3 uKeyView;\n' + fDecl + GLSL_NOISE);
+      // micro-relief procédural (bosse calculee par gradient de bruit)
+      shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>',
+        '#include <normal_fragment_maps>\n' + (full ? `
+  {
+    float e = 0.018;
+    vec3 bp = vWPos * 42.0;
+    bp.y *= mix( 0.35, 1.0, vAtr );
+    float b0 = fbm4( bp );
+    vec3 gr = vec3( fbm4( bp + vec3( e, 0.0, 0.0 ) ) - b0, fbm4( bp + vec3( 0.0, e, 0.0 ) ) - b0, fbm4( bp + vec3( 0.0, 0.0, e ) ) - b0 ) / e;
+    vec3 wn = normalize( vWNorm );
+    gr -= wn * dot( gr, wn );
+    normal = normalize( normal - gr * 0.22 * mix( 1.0, 0.45, vAtr ) * ( 1.0 - 0.85 * vVes ) );
+  }` : `
+  {
+    float e = 0.03;
+    vec3 bp = vWPos * 30.0;
+    float b0 = fbm4( bp );
+    vec3 gr = vec3( fbm4( bp + vec3( e, 0.0, 0.0 ) ) - b0, fbm4( bp + vec3( 0.0, e, 0.0 ) ) - b0, fbm4( bp + vec3( 0.0, 0.0, e ) ) - b0 ) / e;
+    vec3 wn = normalize( vWNorm );
+    gr -= wn * dot( gr, wn );
+    normal = normalize( normal - gr * 0.12 );
+  }`));
+      // rugosite variable ; graisse plus lustree
+      shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>',
+        '#include <roughnessmap_fragment>\n' + (full ? `
+  {
+    float rvn = fbm4( vWPos * 15.0 );
+    roughnessFactor = clamp( roughnessFactor * ( 0.78 + 0.5 * rvn ), 0.08, 1.0 );
+    roughnessFactor = mix( roughnessFactor, 0.34, vFat * 0.7 );
+    roughnessFactor = mix( roughnessFactor, 0.30, vVes * 0.75 );
+  }` : `
+  {
+    float rvn = fbm4( vWPos * 12.0 );
+    roughnessFactor = clamp( roughnessFactor * ( 0.82 + 0.4 * rvn ), 0.08, 1.0 );
+  }`));
+      // chair : fibres musculaires anisotropes, reseau veineux, lobules, marbre
+      shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>',
+        '#include <map_fragment>\n' + (full ? `
+  {
+    vec3 sp = vWPos;
+    float aniso = mix( 0.26, 1.0, vAtr );
+    float fib = fbm4( vec3( sp.x * 34.0, sp.y * 34.0 * aniso, sp.z * 34.0 ) );
+    diffuseColor.rgb *= mix( 0.92 + 0.16 * fib, 1.0, vVes * 0.85 );
+    float wn2 = ridge4( sp * 11.0 + vec3( 3.1, 0.7, 1.9 ) );
+    float web = smoothstep( 0.72, 0.86, wn2 ) * ( 1.0 - vFat ) * ( 1.0 - vAtr * 0.8 );
+    diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.22, 0.08, 0.12 ), web * 0.45 );
+    float an2 = ridge4( sp * 16.0 + vec3( 9.4, 4.2, 7.7 ) );
+    float art2 = smoothstep( 0.84, 0.93, an2 ) * ( 1.0 - vFat ) * ( 1.0 - vAtr * 0.8 );
+    diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.52, 0.18, 0.14 ), art2 * 0.20 );
+    float lob = fbm4( sp * 52.0 );
+    float lobD = smoothstep( 0.30, 0.55, lob );
+    diffuseColor.rgb *= mix( 1.0, mix( 0.80, 1.18, lobD ), vFat );
+    float marb = fbm4( sp * 7.5 + vec3( 17.0 ) );
+    diffuseColor.rgb *= mix( 0.96 + 0.08 * marb, 1.0, vVes * 0.8 );
+    float blot = fbm4( sp * 3.2 + vec3( 27.0 ) );
+    diffuseColor.rgb *= mix( 0.80 + 0.40 * blot, 1.0, vVes * 0.7 );
+  }` : `
+  {
+    float fib = fbm4( vWPos * 22.0 );
+    diffuseColor.rgb *= 0.94 + 0.12 * fib;
+    float marb = fbm4( vWPos * 6.5 + vec3( 11.0 ) );
+    diffuseColor.rgb *= 0.96 + 0.08 * marb;
+  }`));
+      // diffusion etendue : plie la normale vers la lumiere cle (effet chair)
+      shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_end>',
+        '#include <normal_fragment_end>\n  normal = normalize( normal + uKeyView * 0.20 );');
+      // translucidite de bord (pseudo-SSS) + assombrissement du verso
+      shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>',
+        '#include <emissivemap_fragment>\n' + `
+  {
+    float ndv = abs( dot( normalize( vViewPosition ), normalize( normal ) ) );
+    float rimF = pow( clamp( 1.0 - ndv, 0.0, 1.0 ), 3.0 );
+    totalEmissiveRadiance += vec3( 0.22, 0.040, 0.028 ) * rimF * ` + (full ? '( 0.24 + 0.40 * vAtr );' : '0.12;') + `
+  }` + (darken ? `
+  if ( ! gl_FrontFacing ) { diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.07, 0.02, 0.018 ), 0.9 ); }` : ''));
     };
     mat.customProgramCacheKey = () => keyName;
     mat.clippingPlanes = [clipPlane];
@@ -3143,6 +3314,38 @@
   cutSlider.addEventListener('input', () => setCut(parseInt(cutSlider.value, 10) / 100));
   btnSound.addEventListener('click', () => setSound(!state.sound));
 
+  /* ---- Plein écran (bouton + raccourci F) ---- */
+  const btnFull = $('btn-full');
+  function isFs() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+  function toggleFs() {
+    const root = document.documentElement;
+    if (isFs()) {
+      const ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (ex) { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); }
+      return;
+    }
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) {
+      try { const p = req.call(root); if (p && p.catch) p.catch(() => {}); } catch (e) { /* geste requis */ }
+    }
+  }
+  function syncFs() { btnFull.classList.toggle('active', isFs()); }
+  if (btnFull) {
+    btnFull.addEventListener('click', toggleFs);
+    if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) {
+      btnFull.style.display = 'none';
+    }
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = (e.key || '').toLowerCase();
+    if (k === 'f') { e.preventDefault(); toggleFs(); }
+  });
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+
   function flyTo(pos, target, dur) {
     camTween = {
       t0: performance.now(), dur: dur || 900,
@@ -3166,26 +3369,26 @@
   const t0 = performance.now();
   Sculpt.buildHeart((label) => { loaderTxt.textContent = label; }).then((R) => {
     // matières
-    const matHeart = injectBeat(new T.MeshPhysicalMaterial({
-      vertexColors: true, roughness: 0.48, metalness: 0.0,
-      clearcoat: 0.28, clearcoatRoughness: 0.55,
-      sheen: 0.35, sheenRoughness: 0.6, sheenColor: new T.Color(0xffd7cc),
-      envMapIntensity: 0.55, side: T.DoubleSide,
-    }), 'heart', true);
-    const matArt = injectBeat(new T.MeshPhysicalMaterial({
-      vertexColors: true, roughness: 0.36, metalness: 0,
-      clearcoat: 0.55, clearcoatRoughness: 0.4, envMapIntensity: 0.7, side: T.DoubleSide,
-    }), 'art', false);
-    const matVein = injectBeat(new T.MeshPhysicalMaterial({
-      vertexColors: true, roughness: 0.42, metalness: 0,
-      clearcoat: 0.45, clearcoatRoughness: 0.4, envMapIntensity: 0.7, side: T.DoubleSide,
-    }), 'vein', false);
-    const matInner = injectBeat(new T.MeshStandardMaterial({
-      color: new T.Color(0x7e2b28).convertSRGBToLinear(), roughness: 0.9, side: T.DoubleSide,
-    }), 'inner', false);
-    const matLumen = injectBeat(new T.MeshStandardMaterial({
-      color: new T.Color(0x4f1d1a).convertSRGBToLinear(), roughness: 0.95, side: T.DoubleSide,
-    }), 'lumen', false);
+    const matHeart = injectSkin(new T.MeshPhysicalMaterial({
+      vertexColors: true, roughness: 0.55, metalness: 0.0,
+      clearcoat: 0.32, clearcoatRoughness: 0.5,
+      sheen: 0.22, sheenRoughness: 0.72, sheenColor: new T.Color(0xd98a7a),
+      envMapIntensity: 0.38, side: T.DoubleSide,
+    }), 'heart', true, true);
+    const matArt = injectSkin(new T.MeshPhysicalMaterial({
+      vertexColors: true, roughness: 0.62, metalness: 0,
+      clearcoat: 0.12, clearcoatRoughness: 0.6, envMapIntensity: 0.30, side: T.DoubleSide,
+    }), 'art', false, false);
+    const matVein = injectSkin(new T.MeshPhysicalMaterial({
+      vertexColors: true, roughness: 0.66, metalness: 0,
+      clearcoat: 0.10, clearcoatRoughness: 0.6, envMapIntensity: 0.30, side: T.DoubleSide,
+    }), 'vein', false, false);
+    const matInner = injectSkin(new T.MeshStandardMaterial({
+      vertexColors: true, roughness: 0.92, side: T.DoubleSide,
+    }), 'inner', false, false);
+    const matLumen = injectSkin(new T.MeshStandardMaterial({
+      color: new T.Color(0x38120e).convertSRGBToLinear(), roughness: 0.95, side: T.DoubleSide,
+    }), 'lumen', false, false);
 
     const heart = new T.Mesh(R.outer, matHeart);
     heart.castShadow = true; heart.receiveShadow = true;
@@ -3204,6 +3407,7 @@
     scene.add(proxy);
 
     meshes = { heart, inner, art, vein, lumen };
+    window.__meshes = meshes; // debug/sondes
     setCut(state.coupe);
 
     // intro
@@ -3265,6 +3469,8 @@
     if (occTimer > 0.2) { occTimer = 0; updateOcclusion(); }
     updateLabels();
 
+    // direction de la lumière clé en espace vue (wrap chair)
+    skinU.uKeyView.value.copy(key.position).normalize().transformDirection(camera.matrixWorldInverse);
     renderer.render(scene, camera);
   }
   let introDone = false;
